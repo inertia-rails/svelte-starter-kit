@@ -1,4 +1,6 @@
+import { actionCable } from "@inertiajs/core/actionCable"
 import { createInertiaApp } from "@inertiajs/svelte"
+import { createConsumer } from "@rails/actioncable"
 
 import PersistentLayout from "@/layouts/persistent-layout.svelte"
 import { initializeTheme } from "@/runes/use-appearance.svelte"
@@ -6,6 +8,7 @@ import { initializeTheme } from "@/runes/use-appearance.svelte"
 createInertiaApp({
   pages: "../pages",
   serverHead: true,
+  live: actionCable({ consumer: () => createConsumer() }),
   layout: () => PersistentLayout,
   defaults: {
     form: {
@@ -29,7 +32,7 @@ createInertiaApp({
     console.error(
       "Missing root element.\n\n" +
         "If you see this error, it probably means you loaded Inertia.js on non-Inertia pages.\n" +
-        'Consider moving <%= vite_tags "inertia.ts" %> to the Inertia-specific layout instead.',
+        'Consider moving the tag that loads "inertia.ts" to the Inertia-specific layout instead.',
     )
   }
 })
