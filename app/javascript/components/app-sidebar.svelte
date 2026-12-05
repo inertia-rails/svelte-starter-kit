@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { Link } from "@inertiajs/svelte"
+  import { Link, page } from "@inertiajs/svelte"
   import { BookOpen, Folder, LayoutGrid } from "@lucide/svelte"
 
   import NavFooter from "@/components/nav-footer.svelte"
   import NavMain from "@/components/nav-main.svelte"
   import NavUser from "@/components/nav-user.svelte"
+  import TeamSwitcher from "@/components/team-switcher.svelte"
   import {
     Sidebar,
     SidebarContent,
@@ -14,18 +15,20 @@
     SidebarMenuButton,
     SidebarMenuItem,
   } from "@/components/ui/sidebar"
-  import { dashboard } from "@/routes"
+  import { dashboardRoute } from "@/lib/dashboard-route"
   import { type NavItem } from "@/types"
 
   import AppLogo from "./app-logo.svelte"
 
-  const mainNavItems: NavItem[] = [
+  const dashboardUrl = $derived(dashboardRoute(page.props.current_team).url)
+
+  const mainNavItems = $derived<NavItem[]>([
     {
       title: "Dashboard",
-      href: dashboard.index().url,
+      href: dashboardUrl,
       icon: LayoutGrid,
     },
-  ]
+  ])
 
   const footerNavItems: NavItem[] = [
     {
@@ -47,11 +50,16 @@
       <SidebarMenuItem>
         <SidebarMenuButton size="lg">
           {#snippet child({ props })}
-            <Link {...props} href={dashboard.index()}>
+            <Link {...props} href={dashboardUrl}>
               <AppLogo />
             </Link>
           {/snippet}
         </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <TeamSwitcher />
       </SidebarMenuItem>
     </SidebarMenu>
   </SidebarHeader>

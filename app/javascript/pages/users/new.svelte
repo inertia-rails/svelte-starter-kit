@@ -3,6 +3,7 @@
   import { Form } from "@inertiajs/svelte"
   import { LoaderCircle } from "@lucide/svelte"
 
+  import TeamInvitationAlert from "@/components/team-invitation-alert.svelte"
   import TextLink from "@/components/text-link.svelte"
   import { Button } from "@/components/ui/button"
   import {
@@ -14,6 +15,9 @@
   import { Input } from "@/components/ui/input"
   import AuthBase from "@/layouts/auth-layout.svelte"
   import { sessions, users } from "@/routes"
+  import type { UsersNew } from "@/types"
+
+  let { team_invitation }: UsersNew = $props()
 </script>
 
 <svelte:head>
@@ -31,6 +35,10 @@
     class="flex flex-col gap-6"
   >
     {#snippet children({ errors, processing }: FormComponentSlotProps)}
+      {#if team_invitation}
+        <TeamInvitationAlert invitation={team_invitation} action="Register" />
+      {/if}
+
       <FieldGroup>
         <Field>
           <FieldLabel for="name">Name</FieldLabel>
@@ -111,7 +119,7 @@
       <div class="text-muted-foreground text-center text-sm">
         Already have an account?
         <TextLink
-          href={sessions.new()}
+          href={sessions.new({ query: { invitation: team_invitation?.code } })}
           class="underline underline-offset-4"
           tabindex={6}>Log in</TextLink
         >
