@@ -1,22 +1,31 @@
 <script lang="ts">
   // import { Head } from "@inertiajs/svelte"
 
+  import { page } from "@inertiajs/svelte"
+
+  import PendingInvitationsModal from "@/components/pending-invitations-modal.svelte"
   import PlaceholderPattern from "@/components/placeholder-pattern.svelte"
   import AppLayout from "@/layouts/app-layout.svelte"
-  import { dashboard } from "@/routes"
-  import { type BreadcrumbItem } from "@/types"
+  import { dashboardRoute } from "@/lib/dashboard-route"
+  import { type BreadcrumbItem, type DashboardShow } from "@/types"
 
-  const breadcrumbs: BreadcrumbItem[] = [
+  let { pending_invitations }: DashboardShow = $props()
+
+  const breadcrumbs = $derived<BreadcrumbItem[]>([
     {
       title: "Dashboard",
-      href: dashboard.index().url,
+      href: dashboardRoute(page.props.current_team).url,
     },
-  ]
+  ])
 </script>
 
 <svelte:head>
   <title>{breadcrumbs[breadcrumbs.length - 1].title}</title>
 </svelte:head>
+
+{#if pending_invitations.length > 0}
+  <PendingInvitationsModal invitations={pending_invitations} />
+{/if}
 
 <AppLayout {breadcrumbs}>
   <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">

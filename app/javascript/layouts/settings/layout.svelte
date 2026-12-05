@@ -11,6 +11,7 @@
     settingsPasswords,
     settingsProfiles,
     settingsSessions,
+    settingsTeams,
   } from "@/routes"
   import { type NavItem } from "@/types"
 
@@ -38,6 +39,10 @@
       href: settingsSessions.index().url,
     },
     {
+      title: "Teams",
+      href: settingsTeams.index().url,
+    },
+    {
       title: "Appearance",
       href: settingsAppearance().url,
     },
@@ -56,7 +61,7 @@
         {#each sidebarNavItems as item (item.href)}
           <Button
             variant="ghost"
-            class="w-full justify-start {page.url === item.href
+            class="w-full justify-start {page.url.startsWith(item.href)
               ? 'bg-muted'
               : ''}"
           >
